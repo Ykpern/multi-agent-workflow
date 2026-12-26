@@ -8,20 +8,29 @@ The name refers to a local orchestration exercise: planner, worker and reviewer 
 
 The core workflow sends each text task through named roles and reports acceptance, duplicates and stage activity. The independent graph normalizes task text, groups duplicate requests, rejects blank tasks and records the stage dependency sequence for canonical work.
 
+### Canonical task graph
+
+Planner, worker and reviewer are local deterministic stages. Only distinct nonempty normalized tasks get a new three-stage dependency record.
+
 ```mermaid
 flowchart TD
-    A["Text task records"]
-    B["Run deterministic role stages"]
-    C["Build canonical task graph"]
-    D["Workflow state report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    START["Initialize canonical task registry"] --> A
+    A["Task ID and text"] --> B["Normalize case and whitespace"]
+    B --> C{"Text empty?"}
+    C -->|Yes| D["Record rejected"]
+    C -->|No| E{"Canonical text already seen?"}
+    E -->|Yes| F["Record duplicate and link original ID"]
+    E -->|No| G["Register canonical task"]
+    G --> H["Plan stage"]
+    H --> I["Execute stage depends on plan"]
+    I --> J["Review stage depends on execute"]
+    J --> K["Record task graph as ready"]
+    D --> L{"More tasks?"}
+    F --> L
+    K --> L
+    L -->|Yes| A
+    L -->|No| M["Canonical tasks and duplicate groups"]
 ```
-
-The two branches use the same input. `execution_graph.py` contributes its own findings to the report assembled by `task_orchestration.py`, so the results can be inspected side by side.
 
 ## Getting started
 
