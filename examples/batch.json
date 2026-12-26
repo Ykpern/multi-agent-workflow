@@ -1,0 +1,48 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "tasks": [
+        {
+          "id": "a",
+          "text": "Plan work"
+        },
+        {
+          "id": "b",
+          "text": " plan   work "
+        },
+        {
+          "id": "c",
+          "text": ""
+        },
+        {
+          "id": "d",
+          "text": "Review code"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "tasks": [
+        {
+          "id": "a",
+          "text": "Plan work"
+        },
+        {
+          "id": "b",
+          "text": " plan   work "
+        },
+        {
+          "id": "c",
+          "text": ""
+        },
+        {
+          "id": "d",
+          "text": "Review code"
+        }
+      ]
+    }
+  }
+]
